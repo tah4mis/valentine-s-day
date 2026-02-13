@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>14 Şubat Mektubum 💌</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+    }
+
+    /* Kalp animasyonları */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff2e63;
+      transform: rotate(45deg);
+      animation: float 6s infinite ease-in-out;
+      opacity: 0.7;
+      z-index: 0;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff2e63;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 0.8;
+      }
+      50% {
+        transform: translateY(-200px) rotate(45deg);
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(-450px) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    /* Zarf alanı */
+    .container {
+      position: relative;
+      width: 360px;
+      height: 250px;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    /* Üstte yazı */
+    .click-text {
+      position: absolute;
+      top: -55px;
+      width: 100%;
+      text-align: center;
+      font-size: 16px;
+      color: white;
+      font-weight: 700;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.85; }
+    }
+
+    /* Zarf */
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #ff4d6d, #ff758f);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+    }
+
+    /* Zarf alt parlama */
+    .envelope::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 70%;
+      background: rgba(255, 255, 255, 0.14);
+      z-index: 1;
+    }
+
+    /* Zarfın alt üçgen detayı */
+    .envelope::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.08);
+      clip-path: polygon(0 100%, 50% 55%, 100% 100%);
+      z-index: 2;
+    }
+
+    /* Kapak */
+    .flap {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #ff1e56, #ff4d6d);
+      clip-path: polygon(0 0, 100% 0, 50% 55%);
+      transform-origin: top;
+      transition: 0.9s ease;
+      z-index: 5;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.35);
+      box-shadow: inset 0 -10px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Mühür */
+    .seal {
+      position: absolute;
+      top: 57%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle, #ffcc70, #ff8fab);
+      border-radius: 50%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      z-index: 6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: 0.8s ease;
+      border: 2px solid rgba(255,255,255,0.6);
+    }
+
+    .seal span {
+      font-size: 28px;
+      transform: translateY(-2px);
+      filter: drop-shadow(0 4px 5px rgba(0,0,0,0.25));
+    }
+
+    /* Mektup */
+    .letter {
+      position: absolute;
+      bottom: -110%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 88%;
+      height: 88%;
+      background: #fffaf2;
+      border-radius: 12px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.28);
+      padding: 22px;
+      transition: 1.2s ease;
+      z-index: 4;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .letter h2 {
+      font-size: 22px;
+      color: #e63946;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .letter p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #333;
+      text-align: center;
+    }
+
+    .letter .signature {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #e63946;
+      font-size: 16px;
+    }
+
+    /* Açılınca */
+    .open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .open .letter {
+      bottom: 15px;
+    }
+
+    .open .seal {
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container" id="envelopeBox">
+    <div class="click-text">💌 Zarfı Açmak İçin Tıkla</div>
+
+    <div class="envelope">
+
+      <div class="flap"></div>
+
+      <div class="seal">
+        <span>❤️</span>
+      </div>
+
+      <div class="letter">
+        <h2>Sevgilim 💖</h2>
+
+        <p>
+          Bugün 14 Şubat… ama ben seni sadece bugün değil,  
+          her gün seviyorum.
+          <br><br>
+          Hayatıma girdiğin andan beri her şey daha güzel,
+          daha anlamlı ve daha “biz” oldu.
+          <br><br>
+          Gülüşün benim en sevdiğim manzara.
+          <br>
+          Varlığın benim en güzel şansım.
+          <br><br>
+          İyi ki varsın.
+        </p>
+
+        <p class="signature">
+          Seni çok seviyorum 💌<br>
+          - (İsmini buraya yaz)
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const envelopeBox = document.getElementById("envelopeBox");
+
+    envelopeBox.addEventListener("click", () => {
+      envelopeBox.classList.toggle("open");
+    });
+
+    // Kalp üretme efekti
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      heart.style.opacity = Math.random();
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
